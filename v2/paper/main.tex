@@ -1,6 +1,6 @@
 \documentclass[journal]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{cite}
+\usepackage[nocompress]{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
@@ -19,9 +19,9 @@
 
 \author{Bhavin~Kotak%
 \thanks{B. Kotak is with IBM Corporation, Armonk, NY, USA (e-mail: bhavin.kotak@ibm.com; ORCID: 0009-0006-4793-7046).}%
-\thanks{This is version 2.0 of the Zenodo preprint. It supersedes version 1.0, whose production evaluation figures are withdrawn.}}
+\thanks{This is version 2.1 of the Zenodo preprint. It adds a citation to version 2.0 and changes no result. Version 1.0 is superseded, and its production evaluation figures are withdrawn.}}
 
-\markboth{Zenodo preprint, version 2.0}{Kotak: Carbon-Aware GitOps Gates Revisited}
+\markboth{Zenodo preprint, version 2.1}{Kotak: Carbon-Aware GitOps Gates Revisited}
 
 \maketitle
 
@@ -43,7 +43,7 @@ Version 1 of this preprint proposed CarbonGate, a quality gate that blocks or sc
 
 The research question is this. If a GitOps gate defers non-urgent deployments to the lowest forecast intensity slot within a fixed maximum delay, how much does it reduce the emissions attributed to deployments, at what delay cost, and how does it behave when the forecaster fails?
 
-We answer it with a trace-driven simulation. The grid signal is real: 12 months of half-hourly national and regional data from the NESO Carbon Intensity API \cite{nesoapi}. The deployment workload is simulated and is labelled as such. Gate decisions use only the forecast field and emissions are scored on the actual field, so the evaluation has no look-ahead leakage beyond what the published forecast itself contains. We preregistered the hypothesis, the endpoint, and the decision rule before the bulk data download.
+We answer it with a trace-driven simulation. The grid signal is real: 12 months of half-hourly national and regional data for Great Britain (GB) from the Carbon Intensity API of the National Energy System Operator (NESO) \cite{nesoapi}. The deployment workload is simulated and is labelled as such. Gate decisions use only the forecast field and emissions are scored on the actual field, so the evaluation has no look-ahead leakage beyond what the published forecast itself contains. We preregistered the hypothesis, the endpoint, and the decision rule before the bulk data download.
 
 The paper makes four contributions.
 \begin{itemize}
@@ -59,7 +59,7 @@ The paper makes four contributions.
 
 \paragraph{Platform support} Bashir et al.\ argue that cloud applications should be able to see energy-system information \cite{bashir2021enabling}, and Ecovisor implements such an interface \cite{souza2023ecovisor}. Treehouse makes the general case for carbon-aware datacenter software \cite{anderson2022treehouse}. Carbon Explorer studies datacenter design under carbon objectives \cite{acun2023carbon}.
 
-\paragraph{Carbon accounting} Kepler estimates container energy from hardware counters and models \cite{amaral2023kepler}. Green Algorithms estimates the footprint of a computation from its resource use \cite{lannelongue2021green}. Dodge et al.\ measured the operational carbon of AI workloads in cloud instances \cite{dodge2022measuring}. Embodied emissions can dominate the footprint of computing hardware, as Gupta et al.\ show \cite{gupta2021chasing}. Masanet et al.\ recalibrated global datacenter energy estimates \cite{masanet2020recalibrating}. The Software Carbon Intensity specification defines a rate-based software metric \cite{gsfsci}. Siler-Evans et al.\ distinguish marginal from average emission factors \cite{siler2012marginal}; since CarbonGate is evaluated on average intensity only, that distinction comes back in Section~\ref{sec:threats}.
+\paragraph{Carbon accounting} Kepler estimates container energy from hardware counters and models \cite{amaral2023kepler}. Jasim and Manoledaki combined Kepler with Prometheus and Grafana into a reference architecture for measuring the namespace-level energy of GitOps controllers, including Flux and Argo CD, and benchmarked them \cite{jasim2023gitopsenergy}. That work measures the controllers themselves; CarbonGate instead decides when a deployment runs, and its energy model is assumed, not measured with that stack. Green Algorithms estimates the footprint of a computation from its resource use \cite{lannelongue2021green}. Dodge et al.\ measured the operational carbon of AI workloads in cloud instances \cite{dodge2022measuring}. Embodied emissions can dominate the footprint of computing hardware, as Gupta et al.\ show \cite{gupta2021chasing}. Masanet et al.\ recalibrated global datacenter energy estimates \cite{masanet2020recalibrating}. The Software Carbon Intensity specification defines a rate-based software metric \cite{gsfsci}. Siler-Evans et al.\ distinguish marginal from average emission factors \cite{siler2012marginal}; since CarbonGate is evaluated on average intensity only, that distinction comes back in Section~\ref{sec:threats}.
 
 \paragraph{Forecasting} CarbonCast forecasts grid carbon intensity several days ahead \cite{maji2022carboncast}. We do not build a forecaster. The gate uses the published NESO forecast, and a simple day-ahead persistence forecast is the causal comparison.
 
@@ -443,7 +443,7 @@ The full replay, with all ablations and the scale test, takes about a minute on 
 
 \paragraph{Conclusion validity} The replication unit is the month, with $n = 11$, so the intervals are wide relative to the 5\% bound. Seeds vary only the simulated workload and noise. The primary hypothesis remains inconclusive, and resolving it needs more months or other grids.
 
-\paragraph{Not tested} We did not study developer acceptance, and no users were involved. The gate was not deployed in a live Argo CD or Flux installation, so controller overheads and failure modes are unmeasured. Google's carbon-intelligent computing system \cite{radovanovic2023carbon} could not be reproduced because its capacity curves are proprietary. We did not test marginal-signal shifting in the style of commercial marginal-emission services, for lack of GB data. Capacity-aware or randomised release, which the herding result calls for, is future work. Grid feedback from many gates shifting load at once is not modelled. Embodied carbon and spatial shifting across regions were out of scope.
+\paragraph{Not tested} We did not study developer acceptance, and no users were involved. The gate was not deployed in a live Argo CD or Flux installation, so controller overheads and failure modes are unmeasured; the Kepler-based benchmark of Jasim and Manoledaki \cite{jasim2023gitopsenergy} could be used to measure the energy overhead. Google's carbon-intelligent computing system \cite{radovanovic2023carbon} could not be reproduced because its capacity curves are proprietary. We did not test marginal-signal shifting in the style of commercial marginal-emission services, for lack of GB data. Capacity-aware or randomised release, which the herding result calls for, is future work. Grid feedback from many gates shifting load at once is not modelled. Embodied carbon and spatial shifting across regions were out of scope.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -464,6 +464,7 @@ This revision was prepared with generative AI. Large language models (GitHub Cop
 \item The gate architecture, the policy-as-configuration idea, and the integration points are kept. The scheduler is now written as an explicit rule, \eqref{eq:deferral}, next to the version 1 threshold rule, \eqref{eq:threshold}.
 \item New in this version are defined behaviour for forecaster failures, \eqref{eq:fallback}, tested under injected outages; a load-scaling test with a capacity cap; and a threats section that lists untested items.
 \item The headline result changed. Version 1 reported reductions of at least 23\%. This version measures 4.80\% for the primary configuration and refutes that claim for the setting studied.
+\item Version 2.1 adds a citation to the GitOps energy benchmark of Jasim and Manoledaki \cite{jasim2023gitopsenergy} and prints DOI links in the reference list. The method, data, and results are those of version 2.0.
 \end{itemize}
 
 \bibliographystyle{IEEEtran}

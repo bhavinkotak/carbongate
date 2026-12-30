@@ -3,7 +3,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.24+-blue.svg)](https://kubernetes.io/)
 [![Python](https://img.shields.io/badge/Python-3.9+-green.svg)](https://www.python.org/)
-[![Zenodo v2.0](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23970103-blue)](https://doi.org/10.5281/zenodo.23970103)
+[![Zenodo v2.1](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25805023-blue)](https://doi.org/10.5281/zenodo.25805023)
 
 Carbon-intensity admission gates and a preregistered Great Britain grid simulation for Kubernetes GitOps delivery pipelines (Argo CD, Flux, and Tekton).
 
@@ -18,9 +18,10 @@ Version 2.0 is a preregistered, reproducible rewrite of the paper:
 *Carbon-Aware GitOps Gates Revisited: A Preregistered Trace-Driven Evaluation of CarbonGate on Great Britain Grid Data*.
 
 - Paper, simulation code, cached NESO grid series, results, and tests: [`v2/`](v2/)
-- Zenodo archive: [10.5281/zenodo.23970103](https://doi.org/10.5281/zenodo.23970103) (replaces v1 [10.5281/zenodo.18527247](https://doi.org/10.5281/zenodo.18527247))
+- Zenodo archive: [10.5281/zenodo.25805023](https://doi.org/10.5281/zenodo.25805023) (v2.1; replaces v2.0 [10.5281/zenodo.23970103](https://doi.org/10.5281/zenodo.23970103) and v1 [10.5281/zenodo.18527247](https://doi.org/10.5281/zenodo.18527247))
 - Preregistered verdicts (`v2/results/verdict.json`): `H1` (`>= 5%` reduction under a 4 h SLA) is `INCONCLUSIVE` at 4.80% mean reduction (95% CI 4.17% to 5.43% across 11 held-out months x 5 seeds, 0 SLA violations); `H2_v1_claim` (`>= 23%`) is `REFUTED`
 - Reproduce every figure and table from raw data: `python v2/code/run_all.py`
+- Version 2.1 (December 2026) adds a citation to the [GitOps energy benchmark](https://github.com/nikimanoledaki/gitops-energy-tests) of Jasim and Manoledaki (cdCon + GitOpsCon 2023). The results are unchanged.
 
 Unsupported v1 claims were audited and removed; [`v2/REVIEW.md`](v2/REVIEW.md) documents each change.
 <!-- v2-release -->
@@ -178,8 +179,8 @@ carbongate/
   title  = {Carbon-Aware GitOps Gates Revisited: A Preregistered Trace-Driven Evaluation of CarbonGate on Great Britain Grid Data},
   author = {Kotak, Bhavin},
   year   = {2026},
-  doi    = {10.5281/zenodo.23970103},
-  url    = {https://doi.org/10.5281/zenodo.23970103}
+  doi    = {10.5281/zenodo.25805023},
+  url    = {https://doi.org/10.5281/zenodo.25805023}
 }
 ```
 
