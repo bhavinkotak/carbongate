@@ -3,7 +3,7 @@ CarbonGate CLI - Command Line Interface for carbon-aware deployment decisions.
 
 Usage:
     carbongate estimate --cpu=4 --memory=8 --intensity=300
-    carbongate check --manifest=deployment.yaml --region=us-east-1
+    carbongate check --cpu=4 --memory=8 --intensity=280 --priority=normal
 """
 
 import click

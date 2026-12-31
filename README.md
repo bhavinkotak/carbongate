@@ -42,13 +42,14 @@ cd carbongate
 
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev]" -r v2/code/requirements.txt
 
-# Run package unit tests and v2 study tests
-pytest tests/ v2/tests/ -v
+# Run the two test suites separately: src/ and v2/code/ each define a carbongate package
+pytest tests/
+pytest v2/tests/
 
-# Check a deployment from the CLI
-carbongate check --deployment my-app --cpu 4 --memory 8 --priority normal
+# Check a deployment from the CLI (--intensity is the current grid intensity in gCO2/kWh)
+carbongate check --cpu 4 --memory 8 --intensity 280 --priority normal
 ```
 
 ## Example policy configuration
@@ -83,6 +84,8 @@ spec:
 ```
 
 ## GitOps hook examples
+
+The `carbongate/gate:v1.0` image below is a placeholder, because no image is published yet. Build one with this package installed and use its name instead.
 
 ### Argo CD PreSync job
 
@@ -134,7 +137,7 @@ spec:
   - name: carbon-gate
     image: carbongate/gate:v1.0
     script: |
-      carbongate check --policy=default-policy
+      carbongate check --cpu=4 --memory=8 --intensity=280 --priority=normal
 ```
 
 ## Carbon estimation formula
