@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the paper below."
 type: software
 title: "CarbonGate: Carbon-Aware Quality Gates for Kubernetes GitOps"
 version: 1.0.0
@@ -11,7 +11,7 @@ authors:
   - family-names: "Kotak"
     given-names: "Bhavin"
     email: "bhavin.kotak@ibm.com"
-    affiliation: "IBM Thomas J. Watson Research Center"
+    affiliation: "IBM Corporation, Armonk, NY"
     orcid: "https://orcid.org/0009-0006-4793-7046"
 keywords:
   - green-computing
@@ -22,15 +22,24 @@ keywords:
   - devops
   - continuous-delivery
 abstract: >-
-  CarbonGate is a framework for integrating carbon-awareness into 
-  GitOps workflows for Kubernetes deployments. It implements intelligent
-  quality gates that consider real-time grid carbon intensity when making
-  deployment decisions, enabling organizations to reduce deployment-associated
-  carbon emissions by 23-31% while maintaining acceptable deployment velocity.
-references:
-  - type: article
-    authors:
-      - family-names: "Kotak"
-        given-names: "Bhavin"
-    title: "Carbon-Aware GitOps: Implementing Energy-Efficient Quality Gates in Kubernetes Delivery Workflows"
-    year: 2026
+  CarbonGate is a carbon-aware admission gate for GitOps deployments on
+  Kubernetes. It defers non-urgent deployments to lower-carbon slots in a grid
+  carbon-intensity forecast, within a maximum-delay limit. In a preregistered
+  simulation on Great Britain grid data, a 4-hour limit cut average-intensity
+  deployment emissions by 4.80% (95% CI 4.17% to 5.43%), which is inconclusive
+  against the preregistered 5% bound.
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: "Kotak"
+      given-names: "Bhavin"
+      affiliation: "IBM Corporation, Armonk, NY"
+      orcid: "https://orcid.org/0009-0006-4793-7046"
+  title: "Carbon-Aware GitOps Gates Revisited: A Preregistered Trace-Driven Evaluation of CarbonGate on Great Britain Grid Data"
+  version: "2.1"
+  year: 2026
+  month: 12
+  publisher:
+    name: "Zenodo"
+  doi: 10.5281/zenodo.25805023
+  url: "https://doi.org/10.5281/zenodo.25805023"

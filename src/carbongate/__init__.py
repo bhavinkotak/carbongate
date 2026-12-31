@@ -1,9 +1,9 @@
 """
 CarbonGate: Carbon-Aware Quality Gates for Kubernetes GitOps
 
-A framework for integrating carbon-awareness into GitOps workflows,
-enabling organizations to reduce deployment-associated carbon emissions
-by 23-31% while maintaining acceptable deployment velocity.
+A carbon-aware admission gate for GitOps workflows. It defers non-urgent
+deployments to lower-carbon slots within a maximum-delay limit. See v2/ for the
+measured effect.
 
 Example:
     >>> from carbongate import estimate_deployment_carbon
